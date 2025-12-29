@@ -79,7 +79,7 @@ class PluginDirectAdmin extends ServerPlugin
     public function create($args)
     {
         $errormsg = "";
-        $packageName = $args['package']['name_on_server'];
+        $packageName = ltrim($args['package']['name_on_server'], '_'); 
 
         if (isset($args['package']['is_reseller']) && $args['package']['is_reseller'] == 1) {
             $cmd = '/CMD_API_ACCOUNT_RESELLER';
