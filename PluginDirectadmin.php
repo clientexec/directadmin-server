@@ -399,7 +399,7 @@ class PluginDirectAdmin extends ServerPlugin
                 '/CMD_API_LOGIN_KEYS',
                 [
                     'max_uses' => 1,
-                    'clear_key' => 'no',
+                    'clear_key' => 'yes',
                     'action' => 'create',
                     'type' => 'one_time_url',
                     'passwd' => $args['server']['variables']['plugin_directadmin_Password'],
@@ -407,7 +407,6 @@ class PluginDirectAdmin extends ServerPlugin
             );
 
             if (isset($result['result']) && $result['result'] != '') {
-                CE_Lib::log(4, 'Link: ' . $result['result']);
                 return [
                     'fa' => 'fa fa-user fa-fw',
                     'link' => $result['result'],
